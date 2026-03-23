@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Obsi Portfolio</title>
+    <style>
+      :root {
+        --bg: #071018;
+        --bg-soft: #0d1823;
+        --panel: rgba(11, 22, 34, 0.82);
+        --panel-strong: rgba(14, 27, 40, 0.96);
+        --line: rgba(159, 205, 255, 0.14);
+        --text: #eef6ff;
+        --muted: #8fa6bc;
+        --teal: #69e2ca;
+        --gold: #ffcf8a;
+        --rose: #ff9284;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        font-family: Aptos, "Segoe UI Variable", "Trebuchet MS", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(105, 226, 202, 0.16), transparent 28%),
+          radial-gradient(circle at bottom right, rgba(255, 146, 132, 0.14), transparent 24%),
+          linear-gradient(145deg, #04090f, #0a141f 55%, #050912);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 36px 36px;
+        mask-image: radial-gradient(circle at center, black 34%, transparent 84%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(1200px, calc(100% - 32px));
+        margin: 20px auto 48px;
+      }
+
+      .topbar,
+      .hero,
+      .section,
+      .roadmap-card,
+      .meta-card {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-radius: 26px;
+        padding: 16px 20px;
+        position: sticky;
+        top: 16px;
+        z-index: 5;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand__mark {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        color: #091118;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--gold), #fff1d7);
+      }
+
+      .eyebrow,
+      .section-label,
+      .timeline__phase,
+      .meta-label {
+        margin: 0;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 11px;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .lang-switch button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 10px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: 180ms ease;
+      }
+
+      .lang-switch button.is-active {
+        background: linear-gradient(135deg, var(--teal), #cffff1);
+        color: #061c16;
+        font-weight: 700;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 20px;
+        padding: 28px;
+        border-radius: 34px;
+        margin-top: 20px;
+      }
+
+      .hero h1 {
+        margin: 12px 0 14px;
+        font-size: clamp(42px, 7vw, 84px);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+      }
+
+      .hero p {
+        margin: 0;
+        color: #d6e4f3;
+        max-width: 740px;
+        font-size: 18px;
+        line-height: 1.65;
+      }
+
+      .hero__panel {
+        border-radius: 28px;
+        padding: 22px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+          linear-gradient(160deg, rgba(105, 226, 202, 0.1), rgba(255, 146, 132, 0.08));
+      }
+
+      .hero__stats {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .section {
+        border-radius: 30px;
+        padding: 24px;
+      }
+
+      .section h2 {
+        margin: 10px 0 0;
+        font-size: clamp(26px, 3vw, 42px);
+      }
+
+      .section p {
+        color: #d8e4f1;
+        line-height: 1.75;
+      }
+
+      .section--wide {
+        grid-column: span 8;
+      }
+
+      .section--side {
+        grid-column: span 4;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .chip {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+      }
+
+      .meta-stack,
+      .roadmap {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .meta-card,
+      .roadmap-card {
+        border-radius: 22px;
+        padding: 18px;
+      }
+
+      .meta-card strong,
+      .roadmap-card strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 18px;
+      }
+
+      .roadmap-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .roadmap-card::after {
+        content: "";
+        position: absolute;
+        inset: auto 18px -1px 18px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(105, 226, 202, 0.8), transparent);
+      }
+
+      .timeline {
+        display: grid;
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .timeline__item {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 18px;
+        align-items: start;
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .timeline__item p {
+        margin: 8px 0 0;
+      }
+
+      .footer {
+        margin-top: 20px;
+        border-radius: 26px;
+        padding: 20px 24px;
+        border: 1px solid var(--line);
+        background: var(--panel-strong);
+        color: var(--muted);
+      }
+
+      [data-lang] {
+        display: none;
+      }
+
+      [data-lang].is-visible {
+        display: block;
+      }
+
+      @media (max-width: 960px) {
+        .hero,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section--wide,
+        .section--side {
+          grid-column: auto;
+        }
+
+        .timeline__item {
+          grid-template-columns: 1fr;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__mark">O</div>
+          <div>
+            <p class="eyebrow">Portfolio Project</p>
+            <strong>Obsi</strong>
+          </div>
+        </div>
+        <div class="lang-switch" aria-label="Language switcher">
+          <button class="is-active" data-set-lang="en" type="button">English</button>
+          <button data-set-lang="ru" type="button">Русский</button>
+        </div>
+      </header>
+
+      <main data-lang="en" class="is-visible">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Local-first desktop product</p>
+            <h1>Obsi</h1>
+            <p>
+              Obsi is a pet project built for my portfolio: a desktop knowledge workspace inspired by
+              modern markdown note apps, designed around local ownership, focused writing, and a
+              strong visual identity. The goal was to create something that feels intentional,
+              cinematic, and product-driven rather than generic.
+            </p>
+          </div>
+          <div class="hero__panel">
+            <p class="section-label">Project Snapshot</p>
+            <div class="hero__stats">
+              <div class="stat"><span>Frontend</span><strong>TypeScript</strong></div>
+              <div class="stat"><span>Desktop Shell</span><strong>Tauri</strong></div>
+              <div class="stat"><span>Backend</span><strong>Rust</strong></div>
+              <div class="stat"><span>Approach</span><strong>Local-first</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid">
+          <article class="section section--wide">
+            <p class="section-label">About The Project</p>
+            <h2>A crafted note-taking experience with native desktop integration.</h2>
+            <p>
+              This project was built as a product-focused case study. I wanted to explore how a note
+              application could feel more like a premium thinking environment than a default web
+              dashboard. The current version includes a polished editor layout, markdown notes, live
+              preview, wiki-links, local vault management, and a lightweight relationship graph.
+            </p>
+            <div class="chips">
+              <span class="chip">Markdown Editor</span>
+              <span class="chip">Wiki Links</span>
+              <span class="chip">Local Vaults</span>
+              <span class="chip">Desktop File Access</span>
+              <span class="chip">Custom UI Direction</span>
+            </div>
+          </article>
+
+          <aside class="section section--side">
+            <p class="section-label">Why It Matters</p>
+            <div class="meta-stack">
+              <div class="meta-card">
+                <p class="meta-label">Focus</p>
+                <strong>UX + Engineering</strong>
+              </div>
+              <div class="meta-card">
+                <p class="meta-label">Positioning</p>
+                <strong>Portfolio Pet Project</strong>
+              </div>
+              <div class="meta-card">
+                <p class="meta-label">Goal</p>
+                <strong>Show product taste, frontend craft, and desktop integration</strong>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section">
+          <p class="section-label">Roadmap</p>
+          <h2>Planned Next Steps</h2>
+          <div class="timeline">
+            <div class="timeline__item">
+              <div>
+                <p class="timeline__phase">Phase 01</p>
+                <strong>Core Writing Flow</strong>
+              </div>
+              <div>
+                <p>Tabs, better markdown parsing, richer keyboard shortcuts, and note templates.</p>
+              </div>
+            </div>
+            <div class="timeline__item">
+              <div>
+                <p class="timeline__phase">Phase 02</p>
+                <strong>Knowledge Tools</strong>
+              </div>
+              <div>
+                <p>Command palette, backlinks panel, tag explorer, graph interactions, and pinned workspaces.</p>
+              </div>
+            </div>
+            <div class="timeline__item">
+              <div>
+                <p class="timeline__phase">Phase 03</p>
+                <strong>Advanced Product Layer</strong>
+              </div>
+              <div>
+                <p>Plugin architecture, canvas mode, richer vault settings, export flows, and optional sync strategy.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <main data-lang="ru">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Локальный desktop-продукт</p>
+            <h1>Obsi</h1>
+            <p>
+              Obsi — это pet project для моего портфолио: desktop-приложение для ведения заметок и
+              управления знаниями, вдохновлённое современными markdown note apps. Основная идея —
+              сделать локальный, визуально выразительный и продуманный продукт, который ощущается не
+              как шаблонная панель, а как цельная среда для мышления и письма.
+            </p>
+          </div>
+          <div class="hero__panel">
+            <p class="section-label">Кратко о проекте</p>
+            <div class="hero__stats">
+              <div class="stat"><span>Frontend</span><strong>TypeScript</strong></div>
+              <div class="stat"><span>Desktop Shell</span><strong>Tauri</strong></div>
+              <div class="stat"><span>Backend</span><strong>Rust</strong></div>
+              <div class="stat"><span>Подход</span><strong>Local-first</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid">
+          <article class="section section--wide">
+            <p class="section-label">О проекте</p>
+            <h2>Аккуратно спроектированное desktop-приложение для заметок с нативной интеграцией.</h2>
+            <p>
+              Этот проект создавался как продуктовый кейс для портфолио. Мне было важно показать не
+              только код, но и вкус к интерфейсам, структуре продукта и desktop-интеграции. В текущей
+              версии уже есть красивый редактор, markdown-заметки, live preview, wiki-links, работа с
+              локальным vault и упрощённый блок связей между заметками.
+            </p>
+            <div class="chips">
+              <span class="chip">Markdown Editor</span>
+              <span class="chip">Wiki Links</span>
+              <span class="chip">Локальные Vaults</span>
+              <span class="chip">Доступ к файлам</span>
+              <span class="chip">Авторский UI</span>
+            </div>
+          </article>
+
+          <aside class="section section--side">
+            <p class="section-label">Зачем этот проект</p>
+            <div class="meta-stack">
+              <div class="meta-card">
+                <p class="meta-label">Фокус</p>
+                <strong>UX + Engineering</strong>
+              </div>
+              <div class="meta-card">
+                <p class="meta-label">Позиционирование</p>
+                <strong>Pet Project для портфолио</strong>
+              </div>
+              <div class="meta-card">
+                <p class="meta-label">Цель</p>
+                <strong>Показать вкус к продукту, frontend и desktop-разработке</strong>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section">
+          <p class="section-label">Roadmap</p>
+          <h2>Планы развития</h2>
+          <div class="timeline">
+            <div class="timeline__item">
+              <div>
+                <p class="timeline__phase">Этап 01</p>
+                <strong>Базовый сценарий письма</strong>
+              </div>
+              <div>
+                <p>Табы, более мощный markdown-парсер, расширенные шорткаты и шаблоны заметок.</p>
+              </div>
+            </div>
+            <div class="timeline__item">
+              <div>
+                <p class="timeline__phase">Этап 02</p>
+                <strong>Инструменты для знаний</strong>
+              </div>
+              <div>
+                <p>Command palette, панель backlinks, навигация по тегам, интерактивный graph и pinned workspaces.</p>
+              </div>
+            </div>
+            <div class="timeline__item">
+              <div>
+                <p class="timeline__phase">Этап 03</p>
+                <strong>Продвинутый продуктовый слой</strong>
+              </div>
+              <div>
+                <p>Плагинная архитектура, canvas-режим, расширенные настройки vault, экспорт и опциональная синхронизация.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span id="footer-copy-en">Built as a portfolio case study focused on local-first UX, visual design, and desktop product engineering.</span>
+        <span id="footer-copy-ru" style="display:none;">Сделано как проект для портфолио с акцентом на local-first UX, визуальный дизайн и desktop-разработку.</span>
+      </footer>
+    </div>
+
+    <script>
+      const buttons = Array.from(document.querySelectorAll("[data-set-lang]"));
+      const panels = Array.from(document.querySelectorAll("[data-lang]"));
+      const footerEn = document.querySelector("#footer-copy-en");
+      const footerRu = document.querySelector("#footer-copy-ru");
+
+      function setLanguage(lang) {
+        buttons.forEach((button) => {
+          button.classList.toggle("is-active", button.dataset.setLang === lang);
+        });
+
+        panels.forEach((panel) => {
+          panel.classList.toggle("is-visible", panel.dataset.lang === lang);
+        });
+
+        footerEn.style.display = lang === "en" ? "inline" : "none";
+        footerRu.style.display = lang === "ru" ? "inline" : "none";
+        document.documentElement.lang = lang;
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => setLanguage(button.dataset.setLang));
+      });
+
+      setLanguage("en");
+    </script>
+  </body>
+</html>

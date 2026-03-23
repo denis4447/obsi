@@ -1,0 +1,15 @@
+dist/
+node_modules/
+
+src-tauri/target/
+
+.obsi-runtime/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.cache
+*.pdb
+
+*.log

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Obsi</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="rail">
+        <div class="brand">
+          <div class="brand__logo">O</div>
+          <div>
+            <p class="eyebrow">Knowledge Vault</p>
+            <h1>Obsi</h1>
+          </div>
+        </div>
+        <div class="rail__actions">
+          <button class="ghost-button" id="open-vault-button">Open vault</button>
+          <button class="ghost-button" id="new-note-button">+ New note</button>
+        </div>
+        <div class="rail__section">
+          <p class="section-title">Pinned</p>
+          <div class="pin-card">
+            <h2 id="hero-title">Project Atlas</h2>
+            <p id="hero-summary">Designing a calm, local-first workspace.</p>
+          </div>
+        </div>
+        <div class="rail__section">
+          <div class="section-row">
+            <p class="section-title">Notes</p>
+            <span class="pill" id="note-count">0</span>
+          </div>
+          <div class="note-list" id="note-list"></div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="search-wrap">
+            <input id="search-input" type="search" placeholder="Search titles, tags, content..." />
+          </div>
+          <div class="topbar__actions">
+            <span class="pill" id="storage-mode">Browser storage</span>
+            <button class="icon-button" id="toggle-preview-button">Preview</button>
+            <button class="primary-button" id="save-button">Save</button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Local-first desktop notes</p>
+            <h2>Write, connect and navigate thought without cloud lock-in.</h2>
+          </div>
+          <div class="hero__metrics">
+            <div>
+              <span>Vault</span>
+              <strong id="vault-name">Browser vault</strong>
+            </div>
+            <div>
+              <span>Updated</span>
+              <strong id="updated-at">just now</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-grid">
+          <article class="panel panel--editor">
+            <div class="panel__header">
+              <div>
+                <p class="section-title">Editor</p>
+                <input class="title-input" id="title-input" type="text" placeholder="Untitled note" />
+              </div>
+              <input class="tag-input" id="tags-input" type="text" placeholder="#research #ideas" />
+            </div>
+            <textarea id="editor-input" spellcheck="false"></textarea>
+          </article>
+
+          <article class="panel panel--preview">
+            <div class="panel__header">
+              <div>
+                <p class="section-title">Preview</p>
+                <h3 id="preview-heading">Nothing selected</h3>
+              </div>
+              <span class="pill" id="link-count">0 links</span>
+            </div>
+            <div class="markdown-body" id="preview"></div>
+          </article>
+
+          <article class="panel panel--graph">
+            <div class="panel__header">
+              <div>
+                <p class="section-title">Knowledge graph</p>
+                <h3>Relationships</h3>
+              </div>
+            </div>
+            <div class="graph" id="graph"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <template id="note-item-template">
+      <button class="note-item">
+        <span class="note-item__title"></span>
+        <span class="note-item__meta"></span>
+      </button>
+    </template>
+
+    <script type="module" src="/app/main.js"></script>
+  </body>
+</html>

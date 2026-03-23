@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Obsi - Portfolio Showcase</title>
+    <meta name="description" content="Obsi is a local-first desktop knowledge workspace built with TypeScript, Rust, and Tauri." />
+    <style>
+      :root{--bg:#071019;--bg2:#040a12;--panel:rgba(11,22,35,.82);--line:rgba(146,198,255,.12);--text:#eef6ff;--muted:#90a7be;--teal:#67e2ca;--amber:#ffd08b;--coral:#ff8d83;--shadow:0 30px 80px rgba(0,0,0,.42);--r1:34px;--r2:24px;--r3:18px}
+      *{box-sizing:border-box} html{scroll-behavior:smooth}
+      body{margin:0;min-height:100vh;color:var(--text);font-family:Aptos,"Segoe UI Variable","Trebuchet MS",sans-serif;background:radial-gradient(circle at top left,rgba(103,226,202,.18),transparent 28%),radial-gradient(circle at 80% 12%,rgba(255,141,131,.12),transparent 20%),linear-gradient(145deg,var(--bg2),#091622 52%,#050b13)}
+      body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(circle at center,black 34%,transparent 84%)}
+      a{color:inherit;text-decoration:none}
+      .page{width:min(1280px,calc(100% - 32px));margin:20px auto 48px}
+      .nav,.hero,.section,.tile,.tree-box,.footer{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+      .nav{position:sticky;top:16px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-radius:22px}
+      .brand{display:flex;align-items:center;gap:14px}.mark{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;font-weight:800;color:#071018;background:linear-gradient(135deg,var(--amber),#fff1d8)}
+      .eyebrow,.label,.mini{margin:0;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+      .navlinks{display:flex;flex-wrap:wrap;gap:10px}.navlinks a{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted)}
+      .hero{margin-top:20px;padding:34px;border-radius:var(--r1);display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+      .hero h1{margin:10px 0 16px;font-size:clamp(48px,7vw,96px);line-height:.9;letter-spacing:-.05em}
+      .hero p,.section p,.detail p{color:#d7e4f1;line-height:1.75}
+      .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{padding:14px 18px;border-radius:999px}.btn.primary{background:linear-gradient(135deg,var(--teal),#d1fff2);color:#071d16;font-weight:700}.btn.ghost{background:rgba(255,255,255,.06)}
+      .stack{display:grid;gap:14px}.tile{padding:20px;border-radius:var(--r2)} .stats{display:grid;gap:12px}.stat{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05)}
+      .preview{padding:16px;border-radius:var(--r2);background:radial-gradient(circle at 82% 0,rgba(255,141,131,.1),transparent 40%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02))}
+      .dots{display:flex;gap:8px;margin-bottom:12px}.dots span{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.18)}
+      .frame{display:grid;grid-template-columns:120px 1fr;gap:12px}.rail,.workspace,.block,.miniBlock{border-radius:16px;background:rgba(255,255,255,.05)} .rail{min-height:250px}.workspace{min-height:250px;padding:12px;display:grid;grid-template-rows:54px 1fr;gap:10px}.workspaceGrid{display:grid;grid-template-columns:1fr .8fr 200px;gap:10px}
+      .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:20px}.section{padding:26px;border-radius:var(--r1)} .s12{grid-column:span 12}.s7{grid-column:span 7}.s5{grid-column:span 5}.s6{grid-column:span 6}
+      .section h2{margin:10px 0 0;font-size:clamp(28px,3vw,42px)} .chips,.cards,.mockups,.arch,.ready,.timeline{display:grid;gap:12px;margin-top:18px}
+      .chips{display:flex;flex-wrap:wrap;gap:10px}.chip{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.06)}
+      .cards{grid-template-columns:1fr}.card,.readiness{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.05)} .card strong,.readiness strong{display:block;margin-bottom:6px}
+      .mockups{grid-template-columns:repeat(3,1fr)} .mock{padding:14px;border-radius:22px}.mockHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pill{padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.06);font-size:12px;color:var(--muted)}
+      .stage{min-height:220px;display:grid;gap:10px}.editor{grid-template-columns:1.1fr .9fr}.vault{grid-template-columns:100px 1fr}.graph{grid-template-columns:1fr}.pane,.small{border-radius:14px;background:rgba(255,255,255,.05)} .stacked{display:grid;gap:10px}.small{min-height:70px}
+      .arch{grid-template-columns:repeat(3,1fr)} .tree-box{margin-top:18px;padding:20px;border-radius:24px}
+      .treeTop{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{border:0;border-radius:999px;padding:9px 12px;background:rgba(255,255,255,.06);color:var(--muted);cursor:pointer}.tabs button.active{background:rgba(103,226,202,.16);color:var(--text)}
+      .treeLayout{display:grid;grid-template-columns:1fr 320px;gap:18px}.tree{margin:0;padding:0;list-style:none;display:grid;gap:8px}.tree li{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04)} .tree button{width:100%;padding:0;border:0;background:transparent;color:var(--text);display:flex;justify-content:space-between;gap:16px;text-align:left;cursor:pointer}
+      code{font-family:"Cascadia Code",Consolas,monospace;font-size:13px}.detail{padding:18px;border-radius:18px;background:rgba(255,255,255,.04)} .detail h3{margin:10px 0 8px;font-size:24px}
+      .ready{grid-template-columns:repeat(4,1fr)} .metrics{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+      .timeline{grid-template-columns:1fr}.timeline-item{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px;border-radius:22px}
+      .footer{margin-top:20px;padding:20px 24px;border-radius:24px;display:flex;justify-content:space-between;gap:16px;color:var(--muted)}
+      @media (max-width:1120px){.hero,.treeLayout,.mockups,.arch,.ready{grid-template-columns:1fr}.s7,.s5,.s6,.s12{grid-column:span 12}}
+      @media (max-width:780px){.page{width:min(100% - 20px,1280px)}.nav,.footer,.timeline-item,.frame,.workspaceGrid,.editor,.vault{grid-template-columns:1fr;flex-direction:column}}
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="nav">
+        <div class="brand"><div class="mark">O</div><div><p class="eyebrow">Portfolio-Ready Product Showcase</p><strong>Obsi</strong></div></div>
+        <nav class="navlinks">
+          <a href="#overview">Overview</a><a href="#mockups">Mockups</a><a href="#architecture">Architecture</a><a href="#structure">Structure</a><a href="#readiness">Readiness</a><a href="#roadmap">Roadmap</a>
+        </nav>
+      </header>
+
+      <section class="hero" id="overview">
+        <div>
+          <p class="eyebrow">Local-first desktop knowledge workspace</p>
+          <h1>Obsi</h1>
+          <p>Obsi is a desktop knowledge workspace built with TypeScript, Rust, and Tauri. It was created as a high-quality portfolio project focused on local ownership, markdown-based writing, wiki-links, desktop vault management, and a visual direction that feels deliberate instead of generic.</p>
+          <div class="actions"><a class="btn primary" href="#structure">Explore Repository Structure</a><a class="btn ghost" href="#readiness">Production Readiness</a></div>
+        </div>
+        <div class="stack">
+          <article class="tile"><p class="label">Project Snapshot</p><div class="stats"><div class="stat"><span>Frontend</span><strong>TypeScript</strong></div><div class="stat"><span>Desktop Shell</span><strong>Tauri 2</strong></div><div class="stat"><span>Backend</span><strong>Rust</strong></div><div class="stat"><span>Storage Model</span><strong>Local-first</strong></div></div></article>
+          <article class="preview"><div class="dots"><span></span><span></span><span></span></div><div class="frame"><div class="rail"></div><div class="workspace"><div class="block"></div><div class="workspaceGrid"><div class="block"></div><div class="block"></div><div class="block"></div></div></div></div></article>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="section s7"><p class="label">Product Thesis</p><h2>A writing environment that treats local ownership and interface quality as first-class features.</h2><p>Obsi explores a more product-driven interpretation of local note-taking. Instead of building a generic dashboard, the focus is on a desktop-first shell with stronger visual hierarchy, a faster writing loop, and practical filesystem integration. The result is a small but coherent product that can be shown publicly as a serious portfolio project.</p><div class="chips"><span class="chip">Markdown Editing</span><span class="chip">Live Preview</span><span class="chip">Wiki Links</span><span class="chip">Local Vaults</span><span class="chip">Graph View</span><span class="chip">Desktop File Access</span></div></article>
+        <article class="section s5"><p class="label">Feature Highlights</p><div class="cards"><div class="card"><strong>Focused editor workflow</strong>Notes can be written, previewed, and connected in the same workspace without leaving the main view.</div><div class="card"><strong>Local vault integration</strong>The desktop backend works directly with markdown files on disk instead of requiring a cloud service.</div><div class="card"><strong>Portfolio-grade presentation</strong>The product is packaged with documentation, tests, CI, and a standalone GitHub Pages showcase.</div></div></article>
+      </section>
+
+      <section class="section s12" id="mockups">
+        <p class="label">Interface Mockups</p><h2>Embedded visual previews of the product direction</h2><p>These built-in mockups make the GitHub Pages site feel more like a product presentation than a plain project note. They visually communicate the editor, vault, and graph concepts even before final screenshots are added.</p>
+        <div class="mockups">
+          <article class="mock tile"><div class="mockHead"><div><p class="label">Editor View</p><strong>Writing + Preview</strong></div><span class="pill">Markdown</span></div><div class="stage editor"><div class="pane"></div><div class="pane stacked"><div class="small"></div><div class="small"></div><div class="small"></div></div></div></article>
+          <article class="mock tile"><div class="mockHead"><div><p class="label">Vault View</p><strong>Files + Notes</strong></div><span class="pill">Local-first</span></div><div class="stage vault"><div class="pane"></div><div class="pane stacked"><div class="small"></div><div class="small"></div><div class="small"></div></div></div></article>
+          <article class="mock tile"><div class="mockHead"><div><p class="label">Graph View</p><strong>Knowledge Context</strong></div><span class="pill">Links</span></div><div class="stage graph"><div class="pane stacked"><div class="small"></div><div class="small"></div><div class="small"></div></div></div></article>
+        </div>
+      </section>
+
+      <section class="grid" id="architecture">
+        <article class="section s6"><p class="label">Architecture</p><h2>Three layers working together</h2><div class="arch"><div class="card"><strong>Presentation Layer</strong>The UI shell is built with HTML, CSS, and TypeScript-oriented frontend logic with a strong visual direction.</div><div class="card"><strong>App Logic Layer</strong>Pure note logic is separated into testable helper modules for rendering, parsing, normalization, and note creation.</div><div class="card"><strong>Desktop Layer</strong>Tauri and Rust provide secure local vault operations, note persistence, file rename handling, and desktop integration.</div></div></article>
+        <article class="section s6"><p class="label">Engineering Notes</p><h2>Built with maintainability in mind</h2><div class="cards"><div class="card"><strong>Safe markdown preview path</strong>Preview rendering escapes raw HTML before applying lightweight markdown transformations.</div><div class="card"><strong>Vault file consistency</strong>File rename flows preserve note identity and avoid stale or duplicated vault entries.</div><div class="card"><strong>Path validation in Rust backend</strong>Invalid note names are rejected to reduce the risk of traversal or malformed filenames.</div></div></article>
+      </section>
+
+      <section class="section s12" id="structure">
+        <p class="label">Repository Structure</p><h2>Interactive map of the project</h2><p>The repository is organized to be understandable both as a software project and as a portfolio artifact. The interactive map below highlights the most important implementation areas.</p>
+        <div class="tree-box">
+          <div class="treeTop"><p class="tree-label">Interactive Repo Map</p><div class="tabs"><button class="active" data-group-tab="app">App Layer</button><button data-group-tab="desktop">Desktop Layer</button><button data-group-tab="quality">Quality Layer</button><button data-group-tab="meta">Repository Layer</button></div></div>
+          <div class="treeLayout"><ul class="tree" id="tree-list"></ul><aside class="detail" id="tree-detail"></aside></div>
+        </div>
+      </section>
+
+      <section class="section s12" id="readiness">
+        <p class="label">Testing & Production Readiness</p><h2>Prepared for public GitHub publication</h2><p>The project is not just a visual prototype. It includes structured verification, automated checks, documentation, and release-oriented repository setup so it can be published as a credible portfolio repository.</p>
+        <div class="ready">
+          <div class="readiness"><p class="metric-label">Frontend</p><strong>JS verification</strong><div class="metrics"><span class="pill">npm run test</span><span class="pill">npm run smoke</span></div></div>
+          <div class="readiness"><p class="metric-label">Desktop</p><strong>Rust verification</strong><div class="metrics"><span class="pill">cargo test</span><span class="pill">cargo build</span></div></div>
+          <div class="readiness"><p class="metric-label">GitHub</p><strong>Repository workflows</strong><div class="metrics"><span class="pill">CI</span><span class="pill">Pages</span></div></div>
+          <div class="readiness"><p class="metric-label">Release</p><strong>Publishing support</strong><div class="metrics"><span class="pill">MIT</span><span class="pill">Checklist</span></div></div>
+        </div>
+      </section>
+
+      <section class="section s12" id="roadmap">
+        <p class="label">Roadmap</p><h2>Next growth areas for the product</h2><div class="timeline"><article class="timeline-item"><div><p class="step-label">Phase 01</p><strong>Writing Flow</strong></div><div>Tabs, note templates, richer markdown support, better keyboard flow, and editor-focused quality improvements.</div></article><article class="timeline-item"><div><p class="step-label">Phase 02</p><strong>Knowledge Tools</strong></div><div>Backlinks panel, tag explorer, interactive graph view, stronger search workflows, and command palette support.</div></article><article class="timeline-item"><div><p class="step-label">Phase 03</p><strong>Product Depth</strong></div><div>Plugin architecture, canvas mode, release packaging, release automation, and optional sync architecture.</div></article></div>
+      </section>
+
+      <footer class="footer"><span>Obsi is presented here as a portfolio-ready desktop product case study.</span><span>Built with TypeScript, Rust, and Tauri.</span></footer>
+    </div>
+    <script>
+      const data={app:[["app/main.js","Frontend runtime","Coordinates DOM interactions, rendering, local storage, keyboard shortcuts, and Tauri bridge usage."],["app/core.js","Pure logic module","Contains testable helpers for escaping, markdown rendering, tags, wiki-links, demo state creation, and state normalization."],["index.html","Desktop UI shell","Defines the sidebar, topbar, editor, preview panel, graph region, and note templates."],["styles.css","Design system","Implements the visual identity through gradients, layered panels, spacing, and responsive behavior."]],desktop:[["src-tauri/src/main.rs","Rust backend","Implements vault operations, note creation, rename-safe save flow, and desktop window startup."],["src-tauri/tauri.conf.json","Tauri configuration","Defines asset paths, desktop metadata, and window-level configuration."],["src-tauri/capabilities/default.json","Runtime capability","Describes the baseline desktop permissions available to the application runtime."],["src-tauri/icons/icon.ico","Brand asset","Provides the application icon used by the Windows build process."]],quality:[["scripts/run-tests.mjs","JS tests","Runs deterministic frontend logic checks without depending on process spawning."],["scripts/smoke-test.mjs","Smoke validation","Confirms the project entrypoints and static server behavior remain intact."],["Rust unit tests","Backend tests","Cover filename sanitization, note creation, and file rename behavior in the backend layer."],["RELEASE_CHECKLIST.md","Release quality gate","Captures the manual validation steps expected before publishing a release."]],meta:[["README.md","Repository entrypoint","Documents the product, setup, verification flow, stack, roadmap, and repository metadata."],[".github/workflows/ci.yml","Continuous integration","Runs Windows-based frontend verification and desktop build checks."],[".github/workflows/pages.yml","Pages deployment","Publishes this single-file showcase site to GitHub Pages."],["LICENSE / CONTRIBUTING / CHANGELOG","Repository metadata","Completes the project as a public GitHub repository with licensing and version history."]]};
+      const list=document.querySelector("#tree-list"),detail=document.querySelector("#tree-detail"),tabs=[...document.querySelectorAll("[data-group-tab]")];
+      function render(group){list.innerHTML=data[group].map((item,i)=>`<li><button type="button" data-group="${group}" data-index="${i}"><span><code>${item[0]}</code><br><small>${item[1]}</small></span><small>Inspect</small></button></li>`).join("");select(group,0)}
+      function select(group,index){const item=data[group][index];detail.innerHTML=`<p class="mini">Selected Item</p><h3>${item[0]}</h3><p><strong>${item[1]}</strong></p><p style="margin-top:10px">${item[2]}</p>`}
+      tabs.forEach(tab=>tab.addEventListener("click",()=>{tabs.forEach(x=>x.classList.remove("active"));tab.classList.add("active");render(tab.dataset.groupTab)}));
+      list.addEventListener("click",e=>{const btn=e.target.closest("button[data-group]");if(!btn)return;select(btn.dataset.group,Number(btn.dataset.index))});
+      render("app");
+    </script>
+  </body>
+</html>

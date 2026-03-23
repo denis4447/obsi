@@ -1,0 +1,16 @@
+{
+  "name": "obsi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Local-first knowledge workspace inspired by Obsidian, built for Tauri.",
+  "scripts": {
+    "prepare-dist": "node scripts/prepare-dist.mjs",
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "verify": "npm run test && npm run smoke"
+  }
+}
